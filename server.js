@@ -42,7 +42,7 @@ const normalizePlate = (p) => String(p).toUpperCase().replace(/[\s-]/g, "");
 
 const withPhotoUrl = (req, row) => ({
   ...row,
-  photo_url: `${req.protocol}://${req.get("host")}/uploads/${row.photo_path}`,
+  photo_url: `${req.protocol}://${req.get("host")}/${process.platform == "linux" ? "ekonfident/" : ""}uploads/${row.photo_path}`,
 });
 
 const removeFile = (file) => {

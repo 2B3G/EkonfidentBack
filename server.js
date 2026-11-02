@@ -209,6 +209,22 @@ app.get("/comments", async (req, res, next) => {
   }
 });
 
+// All report locations for the map markers (lightweight: no text/photos).
+// Must be declared before /comments/:id so "locations" isn't treated as an id.
+app.get("/comments/locations", async (req, res, next) => {
+  try {
+    const { rows } = await pool.query(
+      `SELECT id, latitude, longitude
+       FROM comments
+       ORDER BY created_at DESC
+       LIMIT 5000`,
+    );
+    res.json(rows);
+  } catch (err) {
+    next(err);
+  }
+});
+
 // Get a single comment
 app.get("/comments/:id", async (req, res, next) => {
   try {
